@@ -10,7 +10,6 @@ html {
   overflow-y: scroll;
 }
 
-
 body {
     background-color: #0b0c10; /* preto bem escuro */
     color: #f1f1f1;
@@ -61,6 +60,8 @@ header .logo img {
 nav.menu-principal {
     background-color: #152438;
     border-bottom: 1px solid #45a29e;
+    position: relative;  /* ADICIONADO para controle de empilhamento */
+    z-index: 10;         /* ADICIONADO para o menu ficar acima da imagem */
 }
 
 nav.menu-principal ul {
@@ -88,10 +89,13 @@ section.banner {
     display: flex;
     justify-content: center;
     align-items: center;
+    position: relative; /* ADICIONADO para controle de empilhamento */
+    z-index: 1;         /* ADICIONADO para ficar atrás do menu */
 }
 
 section.banner img {
-    max-width: 29%;
+    max-width: 25%; /* reduzido de 29% para 25% */
+    margin-top: 20px; /* empurra a imagem para baixo */
     height: auto;
     border-radius: 50px;
 }
@@ -136,7 +140,6 @@ section.banner img {
     object-fit: cover;
     object-position: center; /* centraliza a imagem no container */
 }
-
 
 .card-noticia .data {
     position: absolute;
